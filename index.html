@@ -3,55 +3,93 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CloudPhone AFK</title>
 <style>
-body {
-  margin: 0;
-  background: #101827;
-  color: white;
-  font-family: Arial;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:white;
+ font-family:Arial;text-align:center;padding:20px
 }
-.phone {
-  width: 280px;
-  height: 540px;
-  margin: 35px auto;
-  border: 8px solid #333;
-  border-radius: 35px;
-  background: linear-gradient(#172554,#020617);
-  padding: 15px;
-  box-sizing: border-box;
+h1{color:#60a5fa}
+.phone{
+ width:300px;height:570px;margin:20px auto;
+ border:8px solid #303b50;border-radius:38px;
+ background:linear-gradient(160deg,#172554,#080d19);
+ padding:20px;position:relative
 }
-button {
-  padding: 14px;
-  margin: 8px;
-  border: 0;
-  border-radius: 12px;
-  cursor: pointer;
+.status{display:flex;justify-content:space-between}
+.screen{margin-top:65px}
+.app{
+ background:#263c66;padding:18px;border-radius:18px;
+ margin:20px auto;width:150px
 }
+button{
+ border:0;border-radius:12px;padding:13px 18px;
+ margin:6px;background:#2563eb;color:white;
+ font-weight:bold;cursor:pointer
+}
+.off{background:#dc2626}
+#status{color:#4ade80;font-weight:bold}
+small{color:#94a3b8}
 </style>
 </head>
 <body>
-<h2>CloudPhone AFK</h2>
+<h1>CloudPhone AFK</h1>
+<p>Seu celular virtual particular</p>
+
 <div class="phone">
+ <div class="status">
+  <span>CloudOS</span>
+  <span>100% 🔋</span>
+ </div>
+ <div class="screen">
   <h2>Meu Android</h2>
-  <p id="status">Desligado</p>
+  <p id="clock">00:00</p>
+  <p id="status">● DESLIGADO</p>
+
+  <div class="app">
+   <div style="font-size:40px">🎮</div>
+   <b>Roblox</b>
+   <p><small>Aplicativo</small></p>
+  </div>
+
   <button onclick="ligar()">LIGAR</button>
-  <button onclick="desligar()">DESLIGAR</button>
-  <p>Roblox Cloud</p>
-  <p id="info">Aguardando inicialização...</p>
+  <button class="off" onclick="desligar()">DESLIGAR</button>
+  <br>
+  <button onclick="roblox()">ABRIR ROBLOX</button>
+  <p id="info">Aguardando...</p>
+ </div>
 </div>
+
 <script>
-function ligar() {
-  document.getElementById("status").textContent = "Ligado";
-  document.getElementById("info").textContent =
-    "Interface iniciada!";
+let ligado=false;
+
+function atualizar(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("pt-BR");
 }
-function desligar() {
-  document.getElementById("status").textContent = "Desligado";
-  document.getElementById("info").textContent =
-    "Celular virtual desligado.";
+setInterval(atualizar,1000);
+atualizar();
+
+function ligar(){
+ ligado=true;
+ document.getElementById("status").textContent="● LIGADO";
+ document.getElementById("info").textContent=
+ "Painel iniciado. Android ainda não conectado.";
+}
+function desligar(){
+ ligado=false;
+ document.getElementById("status").textContent="● DESLIGADO";
+ document.getElementById("info").textContent="Painel desligado.";
+}
+function roblox(){
+ if(!ligado){
+  alert("Ligue o CloudPhone primeiro!");
+  return;
+ }
+ document.getElementById("info").textContent=
+ "Roblox ainda precisa de um Android conectado.";
 }
 </script>
 </body>

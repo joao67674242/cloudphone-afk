@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudPhone AFK</title>
+<style>
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+.phone {
+  width: 280px;
+  height: 540px;
+  margin: 35px auto;
+  border: 8px solid #333;
+  border-radius: 35px;
+  background: linear-gradient(#172554,#020617);
+  padding: 15px;
+  box-sizing: border-box;
+}
+button {
+  padding: 14px;
+  margin: 8px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<h2>CloudPhone AFK</h2>
+<div class="phone">
+  <h2>Meu Android</h2>
+  <p id="status">Desligado</p>
+  <button onclick="ligar()">LIGAR</button>
+  <button onclick="desligar()">DESLIGAR</button>
+  <p>Roblox Cloud</p>
+  <p id="info">Aguardando inicialização...</p>
+</div>
+<script>
+function ligar() {
+  document.getElementById("status").textContent = "Ligado";
+  document.getElementById("info").textContent =
+    "Interface iniciada!";
+}
+function desligar() {
+  document.getElementById("status").textContent = "Desligado";
+  document.getElementById("info").textContent =
+    "Celular virtual desligado.";
+}
+</script>
+</body>
+</html>
